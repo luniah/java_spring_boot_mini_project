@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Manager</title>
+    <style>
+        body { margin: 40px; background: #f9f9f9; font-family: Arial; }
+        table, th, td { border: 1px solid #ccc; border-collapse: collapse; padding: 10px; }
+        input[type=text], input[type=email] { padding: 8px; width: 250px; }
+        input[type=submit] { padding: 10px 20px; background: #4285f4; color:white; border:none; cursor:pointer; border-radius:4px; }
+        .delete-btn { background:none; border:none; color:red; font-weight:bold; cursor:pointer; text-decoration:underline; }
+        .delete-btn:hover { color:darkred; }
+    </style>
+</head>
+<body>
+
+<h1>User Management</h1>
+
+<form method="post" th:action="@{/users}" th:object="${user}">
+    Name: <input type="text" th:field="*{name}" required><br><br>
+    Email: <input type="email" th:field="*{email}" required><br><br>
+    <input type="submit" value="Add User">
+</form>
+
+<hr>
+
+<h2>Users List</h2>
+
+<table>
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.id}"></td>
+        <td th:text="${u.name}"></td>
+        <td th:text="${u.email}"></td>
+        <td>
+            <form method="post" th:action="@{'/users/delete/' + ${u.id}}" style="display:inline">
+                <button type="submit" class="delete-btn"
+                        onclick="return confirm('Удалить [[${u.name}]]?')">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
